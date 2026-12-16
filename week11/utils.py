@@ -51,3 +51,12 @@ def kpis(df):
     sales, profit = df['sales'].sum(), df['profit'].sum()
     return {'sales': sales, 'profit': profit, 'margin': profit / sales,
             'orders': df['order_id'].nunique()}
+
+
+
+
+
+
+
+
+
