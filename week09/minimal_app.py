@@ -18,7 +18,7 @@ st.title("🌍 World Happiness Dashboard")
 st.caption("Source: World Happiness Report 2023 | Kaggle")
 
 # Data Ingestion
-DATA = Path(__file__).parent.parent / "data" / "world_happiness_2023.csv"
+DATA = Path(__file__).resolve().parent.parent / "data" / "world_happiness_2023.csv"
 df = pd.read_csv(DATA)
 
 df.columns = ['Country','Region','Score','GDP','Social_Support',
@@ -48,13 +48,19 @@ st.divider()
 # create top bar chart
 fig = px.bar(top, x='Score', y='Country', orientation='h',
              labels={'Score': 'Happiness Score (0–10)', 'Country': ''},
-             template='plotly_white', title=f'Happiest {top_n} Countries in 2023 - {selected_region}')
+             template='plotly_white', 
+             title=f'Happiest {top_n} Countries in 2023 - {selected_region}',
+             height=600)
 
 fig.update_layout(title_font=dict(family='Arial', size=13, color='slategrey'),
                   xaxis=dict(range=[0, 8.0]))
 
 
-st.plotly_chart(fig, width='stretch', height=600) 
+st.plotly_chart(fig, width='stretch') 
+
+
+if st.button("Send balloons!"):
+    st.balloons()
 
 st.divider()
 st.caption("Built with Streamlit + Plotly")
